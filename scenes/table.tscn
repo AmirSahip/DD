@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://dlk0awxabaaqd"]
+
+[ext_resource type="Texture2D" uid="uid://be24awa6andgv" path="res://assets/sprites/world_tileset.png" id="1_52ijh"]
+[ext_resource type="Script" uid="uid://euayhymka6ll" path="res://scenes/table.gd" id="1_x8522"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_872vf"]
+size = Vector2(14, 14)
+
+[sub_resource type="GDScript" id="GDScript_eotx8"]
+
+[node name="table" type="Area2D"]
+script = ExtResource("1_x8522")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_52ijh")
+region_enabled = true
+region_rect = Rect2(128, 49, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_872vf")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_eotx8")
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = -211.0
+offset_top = -152.0
+offset_right = -92.0
+offset_bottom = -126.0
+text = "Collect all coins"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
